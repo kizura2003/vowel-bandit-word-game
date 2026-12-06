@@ -1,0 +1,287 @@
+/* Vowel Bandit: a sun-baked western look built from flat colours and chunky
+   rounded type. Sand for the desert, rust red for the bandit, teal for the
+   sheriff (that's you), cream paper for the wanted-poster cards. */
+
+:root {
+  --sand: #e9cf9e;
+  --sand-deep: #d9ae6d;
+  --paper: #fff6e0;
+  --ink: #3a2a18;
+  --rust: #b23a1f;
+  --rust-dark: #8c2b14;
+  --teal: #177e70;
+  --teal-dark: #0f5d53;
+  --gold: #f2b63d;
+  --good: #2e9e4f;
+  --bad: #d93a2b;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(255, 244, 200, 0.55) 0 90px, transparent 91px),
+    radial-gradient(circle at 88% 78%, rgba(178, 58, 31, 0.16) 0 130px, transparent 131px),
+    linear-gradient(160deg, #f4dcab 0%, var(--sand) 55%, var(--sand-deep) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.poster {
+  width: min(880px, 100%);
+  background: var(--paper);
+  border: 4px solid var(--rust-dark);
+  border-radius: 22px;
+  box-shadow: 0 14px 0 rgba(140, 43, 20, 0.35), 0 24px 44px rgba(58, 42, 24, 0.35);
+  padding: 26px 34px 30px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.poster::before {
+  content: "WANTED";
+  position: absolute;
+  top: 14px;
+  right: -34px;
+  transform: rotate(38deg);
+  background: var(--rust);
+  color: #ffe9c9;
+  font-weight: 900;
+  letter-spacing: 3px;
+  font-size: 13px;
+  padding: 5px 44px;
+}
+
+h1 {
+  margin: 2px 0 0;
+  font-size: clamp(38px, 6vw, 58px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--rust-dark);
+  text-shadow: 2px 3px 0 rgba(242, 182, 61, 0.65);
+}
+
+.tagline { margin: 4px 0 0; font-size: 19px; font-weight: 700; color: var(--teal-dark); }
+
+/* The bandit himself: a round SVG fellow who bounces while he waits. */
+.bandit { width: 168px; height: auto; margin: 10px auto 2px; display: block; animation: bandit-bounce 1.6s ease-in-out infinite; }
+.bandit.small { width: 104px; animation-duration: 2.2s; }
+
+@keyframes bandit-bounce {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-9px) rotate(1.5deg); }
+}
+
+.rules {
+  margin: 12px auto 0;
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.45;
+  text-align: left;
+  background: rgba(23, 126, 112, 0.08);
+  border: 2px dashed var(--teal);
+  border-radius: 14px;
+  padding: 12px 18px;
+}
+.rules p { margin: 5px 0; }
+.rules b { color: var(--rust-dark); }
+
+button {
+  font: inherit;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #fff8ea;
+  background: var(--rust);
+  border: 0;
+  border-bottom: 6px solid var(--rust-dark);
+  border-radius: 16px;
+  padding: 13px 34px;
+  font-size: 21px;
+  cursor: pointer;
+  margin-top: 18px;
+}
+button:hover { filter: brightness(1.08); }
+button:active { transform: translateY(3px); border-bottom-width: 3px; }
+button.teal { background: var(--teal); border-bottom-color: var(--teal-dark); }
+
+/* Score board strip across the top of a round. */
+.hud {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.hud .chip {
+  background: var(--ink);
+  color: #ffe9c9;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+.hud .chip b { color: var(--gold); }
+.hud .chip.streak b { color: #ff9a3d; }
+
+.timer-track {
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(58, 42, 24, 0.18);
+  overflow: hidden;
+  border: 2px solid rgba(58, 42, 24, 0.35);
+}
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--teal), #35b59f);
+  transition: width 0.2s linear;
+}
+.timer-fill.low { background: linear-gradient(90deg, var(--bad), #f2762e); }
+
+.progress-line { font-weight: 800; color: var(--teal-dark); letter-spacing: 1px; margin: 12px 0 2px; }
+.getaway-line { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--rust-dark); }
+
+/* The word itself: letter tiles, stolen vowels shown as dashed blanks. */
+.word-row {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 14px 0 6px;
+  min-height: 76px;
+}
+.letter {
+  width: 56px;
+  height: 68px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  font-weight: 900;
+  background: #fdfdf8;
+  border: 3px solid rgba(58, 42, 24, 0.5);
+  box-shadow: 0 4px 0 rgba(58, 42, 24, 0.3);
+}
+.letter.blank {
+  background: repeating-linear-gradient(45deg, #f7e3b2 0 10px, #f1d48d 10px 20px);
+  border: 3px dashed var(--rust);
+  color: transparent;
+  box-shadow: none;
+}
+.letter.blank.next { animation: blank-pulse 0.9s ease-in-out infinite; }
+.letter.filled {
+  background: var(--good);
+  border-color: #1d6b34;
+  color: #fff;
+  animation: tile-pop 0.28s ease-out;
+}
+.letter.escaped { background: #9a8f7d; border-color: #6f6455; color: #fff; }
+
+@keyframes blank-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+@keyframes tile-pop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.feedback { min-height: 28px; font-size: 19px; font-weight: 800; margin: 4px 0 2px; }
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+
+/* The five vowel tiles the player picks from. */
+.tile-row { display: flex; gap: 12px; justify-content: center; margin-top: 8px; }
+.vowel-tile {
+  width: 74px;
+  height: 74px;
+  margin: 0;
+  padding: 0;
+  font-size: 36px;
+  border-radius: 18px;
+  background: var(--teal);
+  border-bottom: 7px solid var(--teal-dark);
+  color: #fff;
+}
+.vowel-tile:hover { filter: brightness(1.1); }
+.vowel-tile.wrong { background: var(--bad); border-bottom-color: #8f1d10; animation: tile-shake 0.4s ease-in-out; }
+.vowel-tile.right { background: var(--good); border-bottom-color: #1d6b34; animation: tile-pop 0.28s ease-out; }
+
+@keyframes tile-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.keys-hint { margin-top: 14px; font-size: 14.5px; font-weight: 700; color: rgba(58, 42, 24, 0.62); }
+
+/* End screen: the tally, the rank badge and the rescued words. */
+.rank-badge {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--gold);
+  color: var(--ink);
+  border: 3px solid var(--rust-dark);
+  border-radius: 999px;
+  padding: 8px 26px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  box-shadow: 0 5px 0 rgba(140, 43, 20, 0.5);
+}
+.final-score { font-size: 30px; font-weight: 900; margin: 14px 0 0; }
+.final-score b { color: var(--rust-dark); font-size: 40px; }
+.tally { font-size: 17px; font-weight: 700; margin: 6px 0 0; }
+
+.rescued {
+  list-style: none;
+  margin: 16px auto 0;
+  padding: 0;
+  max-width: 620px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.rescued li {
+  background: rgba(46, 158, 79, 0.14);
+  border: 2px solid var(--good);
+  color: #1d6b34;
+  font-weight: 900;
+  letter-spacing: 2px;
+  border-radius: 10px;
+  padding: 5px 12px;
+  font-size: 16px;
+}
+.rescued li.got-away { background: rgba(217, 58, 43, 0.1); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+
+.stars { margin-top: 14px; display: flex; gap: 8px; justify-content: center; }
+.stars span {
+  width: 22px; height: 22px;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 63% 37%, 100% 38%, 70% 62%, 81% 100%, 50% 77%, 19% 100%, 30% 62%, 0 38%, 37% 37%);
+  animation: tile-pop 0.5s ease-out backwards;
+}
+.stars span:nth-child(2) { animation-delay: 0.08s; }
+.stars span:nth-child(3) { animation-delay: 0.16s; }
+.stars span:nth-child(4) { animation-delay: 0.24s; }
+.stars span:nth-child(5) { animation-delay: 0.32s; }
+
+.hidden { display: none !important; }
+
+/* Read aloud, never shown: the line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
