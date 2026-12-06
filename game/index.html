@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Bandit — the word game of stolen vowels</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="poster">
+
+  <!-- Start screen: the pitch, the rules and the controls, all on one poster. -->
+  <section id="screen-start">
+    <h1>VOWEL BANDIT</h1>
+    <p class="tagline">He stole the vowels. You steal them back.</p>
+    <svg class="bandit" viewBox="0 0 200 190" role="img" aria-label="The Vowel Bandit, a round cartoon outlaw with a cowboy hat, an eye mask and a sack of stolen vowels">
+      <ellipse cx="100" cy="176" rx="58" ry="9" fill="rgba(58,42,24,0.22)"/>
+      <path d="M52 128 Q100 104 148 128 L156 172 Q100 186 44 172 Z" fill="#177e70"/>
+      <circle cx="100" cy="82" r="52" fill="#f4c98a"/>
+      <path d="M48 74 Q100 58 152 74 L152 96 Q100 82 48 96 Z" fill="#3a2a18"/>
+      <circle cx="80" cy="85" r="7.5" fill="#fff6e0"/>
+      <circle cx="120" cy="85" r="7.5" fill="#fff6e0"/>
+      <circle cx="80" cy="85" r="3.6" fill="#3a2a18"/>
+      <circle cx="120" cy="85" r="3.6" fill="#3a2a18"/>
+      <path d="M84 112 Q100 122 116 112" stroke="#3a2a18" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="34" rx="86" ry="13" fill="#8c2b14"/>
+      <path d="M66 36 Q70 4 100 4 Q130 4 134 36 Q100 26 66 36 Z" fill="#b23a1f"/>
+      <path d="M150 118 q34 6 30 34 q-3 24 -30 22 q-22 -2 -20 -26 q1 -24 20 -30 Z" fill="#d9ae6d" stroke="#3a2a18" stroke-width="4"/>
+      <text x="155" y="152" font-size="19" font-weight="900" fill="#8c2b14" text-anchor="middle" font-family="inherit">A</text>
+      <text x="141" y="140" font-size="13" font-weight="900" fill="#177e70" text-anchor="middle" font-family="inherit">E</text>
+      <text x="168" y="134" font-size="12" font-weight="900" fill="#b23a1f" text-anchor="middle" font-family="inherit">O</text>
+    </svg>
+    <div class="rules">
+      <p><b>The crime:</b> the Vowel Bandit has snatched the vowels out of everyday words — HOUSE is left as H__S_. The later the round, the more vowels he takes.</p>
+      <p><b>Your job:</b> click a vowel tile (or press A E I O U) to fill the glowing blank. Right vowel: points! Wrong vowel: he shakes the tile and burns 2 seconds off your getaway timer.</p>
+      <p><b>The chase:</b> rescue all 10 words before their timers run out. Long words and fast fingers pay best — and a hot streak pays double.</p>
+    </div>
+    <button id="btn-start" type="button">START THE CHASE</button>
+    <p class="keys-hint">Mouse or keyboard — your call, Sheriff.</p>
+  </section>
+
+  <!-- Round screen: one robbed word, five vowel tiles, one shrinking timer. -->
+  <section id="screen-play" class="hidden">
+    <div class="hud">
+      <span class="chip">SCORE <b id="hud-score">0</b></span>
+      <span class="chip streak">STREAK <b id="hud-streak">×0</b></span>
+      <span class="chip">WORD <b id="hud-round">1 / 10</b></span>
+    </div>
+    <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+    <p class="progress-line" id="progress-line">WORD 1 OF 10</p>
+    <p class="getaway-line">The bandit is getting away — restore the word!</p>
+    <div class="word-row" id="word-row"></div>
+    <p class="feedback" id="feedback" aria-hidden="true"></p>
+    <div class="tile-row" id="tile-row"></div>
+    <p class="keys-hint">Click a tile, or press A · E · I · O · U on your keyboard.</p>
+  </section>
+
+  <!-- End screen: the tally, the rank, and every word's fate. -->
+  <section id="screen-end" class="hidden">
+    <h1>CHASE OVER!</h1>
+    <svg class="bandit small" viewBox="0 0 200 190" role="img" aria-label="The Vowel Bandit, caught at last">
+      <ellipse cx="100" cy="176" rx="58" ry="9" fill="rgba(58,42,24,0.22)"/>
+      <path d="M52 128 Q100 104 148 128 L156 172 Q100 186 44 172 Z" fill="#177e70"/>
+      <circle cx="100" cy="82" r="52" fill="#f4c98a"/>
+      <path d="M48 74 Q100 58 152 74 L152 96 Q100 82 48 96 Z" fill="#3a2a18"/>
+      <circle cx="80" cy="85" r="7.5" fill="#fff6e0"/>
+      <circle cx="120" cy="85" r="7.5" fill="#fff6e0"/>
+      <circle cx="80" cy="85" r="3.6" fill="#3a2a18"/>
+      <circle cx="120" cy="85" r="3.6" fill="#3a2a18"/>
+      <path d="M84 116 Q100 106 116 116" stroke="#3a2a18" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="34" rx="86" ry="13" fill="#8c2b14"/>
+      <path d="M66 36 Q70 4 100 4 Q130 4 134 36 Q100 26 66 36 Z" fill="#b23a1f"/>
+    </svg>
+    <div><span class="rank-badge" id="rank-badge">Vowel Deputy</span></div>
+    <p class="final-score">FINAL SCORE <b id="final-score">0</b></p>
+    <p class="tally" id="tally-line">Best streak ×0 · 0 of 10 words rescued</p>
+    <ul class="rescued" id="rescued-list"></ul>
+    <div class="stars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <button id="btn-again" class="teal" type="button">PLAY AGAIN</button>
+  </section>
+
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
